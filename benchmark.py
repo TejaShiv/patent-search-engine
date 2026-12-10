@@ -1,21 +1,20 @@
 """
-benchmark.py — Part 2 efficiency analysis.
+benchmark.py — efficiency analysis.
 
-Story in two acts, both measured on your machine:
+Two acts, both measured on your machine:
 
-  ACT 1 (bi-encoder only): filtering does NOT help. Query-encoding is a
+  ACT 1 (bi-encoder only): filtering does NOT help. Query encoding is a
   fixed cost that dominates; scoring 640 tiny vectors is already sub-1ms,
-  so shrinking the candidate set saves almost nothing. Filtering is
-  overhead. (See profile_breakdown.py for the decomposition.)
+  so shrinking the candidate set saves almost nothing. The filter is pure
+  overhead here. (See profile_breakdown.py for the decomposition.)
 
-  ACT 2 (with cross-encoder re-ranking): filtering DOES help. The
-  cross-encoder runs a full transformer per (query, document) pair, so
-  per-document cost is now large. A metadata pre-filter cuts how many
-  documents reach that expensive phase, and latency drops in proportion.
+  ACT 2 (with cross-encoder re-ranking): filtering STILL does not help.
+  The cross-encoder scores exactly retrieve_k documents regardless of pool
+  size, so a filter changes WHICH documents are eligible, not HOW MANY get
+  re-ranked. (See rerank_depth.py, which isolates the two levers.)
 
-Conclusion: whether a filter is worth it depends on where the time goes.
-We measured, found the bottleneck, then changed the architecture so the
-filter earns its keep.
+Conclusion: the filter is a relevance lever, retrieve_k is the latency
+lever. Measured rather than assumed.
 
 Run:  python benchmark.py
 """

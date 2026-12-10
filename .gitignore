@@ -14,3 +14,10 @@ env/
 
 # Note: data/ IS committed so the repo runs out of the box.
 .idea/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+out_*.txt
+Recording.mp4

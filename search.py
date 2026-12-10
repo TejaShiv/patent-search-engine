@@ -6,7 +6,7 @@ Two scoring methods, combined into one hybrid score:
   2. Semantic — sentence-transformer embeddings (meaning overlap;
      finds "airless tire" when the patent says "non-pneumatic wheel").
 
-Plus metadata FILTERS (Part 2, "hybrid searching"):
+Plus metadata FILTERS:
   - classification prefix (e.g. "B60B" -> wheels)
   - keyword-in-title / keyword-in-abstract
   - exact-title lookup
@@ -137,7 +137,7 @@ class PatentSearchEngine:
                 texts, normalize_embeddings=True, show_progress_bar=False
             )
 
-    # ---- filters (Part 2) --------------------------------------------
+    # ---- filters --------------------------------------------
 
     def _candidate_indices(
         self,
